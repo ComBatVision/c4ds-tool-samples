@@ -996,13 +996,13 @@ See [Plugin isolation — case (d)](plugin-isolation.md#case-d-pinned-state-surv
 
 | Layer | Choice |
 |---|---|
-| Language | Kotlin `2.4.21` |
-| UI | Jetpack Compose (K2 Compose compiler bundled with Kotlin `2.4.21`) |
-| Build | Android Gradle Plugin `9.5.1`, Gradle `9.8.2` |
-| SDK | `c4ds-sdk` / `c4ds-sdk-runtime` `0.6.5` |
+| Language | Kotlin `2.5.0` |
+| UI | Jetpack Compose (K2 Compose compiler bundled with Kotlin `2.5.0`) |
+| Build | Android Gradle Plugin `9.5.3`, Gradle `9.9.3` |
+| SDK | `c4ds-sdk` / `c4ds-sdk-runtime` `0.6.6` |
 | DI | Kodein (`subDI`, `diViewModel()`) |
 | Persistence | Room `2.8.5`, `SharedPreferences`, plugin-scoped file storage |
-| Annotation processing | KSP `2.3.12` |
+| Annotation processing | KSP `2.3.15` |
 | Native | NDK + CMake (`:isolation` only) |
 | Desugaring | `desugar_jdk_libs` `2.1.5` |
 | JVM target | 17 |

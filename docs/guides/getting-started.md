@@ -16,7 +16,7 @@ To build and run these samples you need:
 4. **Binary-compatible toolchain** — use the same Kotlin version as the host app:
 
    ```
-   kotlin = "2.4.0"
+   kotlin = "2.5.0"
    ```
 
    Compose is provided by Kotlin's bundled K2 Compose compiler plugin (`org.jetbrains.kotlin.plugin.compose`);
@@ -28,9 +28,9 @@ To build and run these samples you need:
 | Item | This repo |
 |---|---|
 | Host app | ComBat 4 DS |
-| SDK | `c4ds-sdk` `0.6.5` (see `gradle/libs.versions.toml`) |
-| Kotlin | `2.4.21` |
-| AGP | `9.5.1` |
+| SDK | `c4ds-sdk` `0.6.6` (see `gradle/libs.versions.toml`) |
+| Kotlin | `2.5.0` |
+| AGP | `9.5.3` |
 | JVM | 17 |
 
 ---

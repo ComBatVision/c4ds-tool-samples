@@ -13,7 +13,7 @@ for why bundling a host-provided library breaks R8 builds, and
 [Review rules — Gradle dependency configuration](../review-rules.md#gradle-dependency-configuration)
 for what a reviewer checks.
 
-> **Versions below are the ones `c4ds-sdk 0.6.0` resolves** (the version this repo pins in
+> **Versions below are the ones `c4ds-sdk 0.6.6` resolves** (the version this repo pins in
 > [`gradle/libs.versions.toml`](../../gradle/libs.versions.toml)). They move with the SDK — regenerate
 > the list for your own SDK version with the command in [Checking it yourself](#checking-it-yourself)
 > rather than copying these numbers into your build.
@@ -39,11 +39,11 @@ incompatible versions of the same class loaded through two classloaders.
 
 | Library                                       | Version  |
 |-----------------------------------------------|----------|
-| `org.jetbrains.kotlin:kotlin-stdlib`          | 2.4.21   |
-| `org.jetbrains.kotlin:kotlin-reflect`         | 2.4.21   |
+| `org.jetbrains.kotlin:kotlin-stdlib`          | 2.5.0    |
+| `org.jetbrains.kotlin:kotlin-reflect`         | 2.5.0    |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.11.0 |
-| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.11.0 |
-| `org.jetbrains.kotlinx:kotlinx-serialization-protobuf` | 1.11.0 |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.13.0 |
+| `org.jetbrains.kotlinx:kotlinx-serialization-protobuf` | 1.13.0 |
 | `org.jetbrains.kotlinx:kotlinx-datetime`      | 0.8.0    |
 
 ## Compose and Compose-adjacent AndroidX
@@ -53,26 +53,26 @@ The host is on **Material 2** (`androidx.compose.material`). Material 3 is *not*
 
 | Library                                          | Version |
 |--------------------------------------------------|---------|
-| `androidx.compose.runtime:runtime`               | 1.12.0  |
-| `androidx.compose.ui:ui`                         | 1.12.0  |
-| `androidx.compose.ui:ui-util`                    | 1.12.0  |
-| `androidx.compose.ui:ui-tooling-preview`         | 1.12.0  |
-| `androidx.compose.foundation:foundation`         | 1.12.0  |
-| `androidx.compose.material:material`             | 1.12.0  |
+| `androidx.compose.runtime:runtime`               | 1.13.1  |
+| `androidx.compose.ui:ui`                         | 1.13.1  |
+| `androidx.compose.ui:ui-util`                    | 1.13.1  |
+| `androidx.compose.ui:ui-tooling-preview`         | 1.13.1  |
+| `androidx.compose.foundation:foundation`         | 1.13.1  |
+| `androidx.compose.material:material`             | 1.13.1  |
 | `androidx.compose.material:material-icons-extended` | 1.7.8 |
 | `androidx.activity:activity-compose`             | 1.13.0  |
-| `androidx.navigation:navigation-compose`         | 2.10.0  |
-| `androidx.lifecycle:lifecycle-viewmodel`         | 2.11.0  |
-| `androidx.lifecycle:lifecycle-viewmodel-compose` | 2.11.0  |
-| `androidx.lifecycle:lifecycle-runtime-compose`   | 2.11.0  |
-| `androidx.lifecycle:lifecycle-runtime-ktx`       | 2.11.0  |
+| `androidx.navigation:navigation-compose`         | 2.10.2  |
+| `androidx.lifecycle:lifecycle-viewmodel`         | 2.11.1  |
+| `androidx.lifecycle:lifecycle-viewmodel-compose` | 2.11.1  |
+| `androidx.lifecycle:lifecycle-runtime-compose`   | 2.11.1  |
+| `androidx.lifecycle:lifecycle-runtime-ktx`       | 2.11.1  |
 | `com.google.accompanist:accompanist-permissions` | 0.37.3  |
 
 ## Other AndroidX
 
 | Library                       | Version | Note                                                        |
 |-------------------------------|---------|-------------------------------------------------------------|
-| `androidx.core:core`          | 1.19.0  | `core-ktx` 1.18.0 comes along transitively                   |
+| `androidx.core:core`          | 1.19.1  | `core-ktx` 1.18.0 comes along transitively                   |
 | `androidx.appcompat:appcompat`| 1.8.0   |                                                             |
 | `androidx.room:room-runtime`  | 2.8.5   | runtime only — add your own `ksp(androidx.room.compiler)`    |
 | `androidx.room:room-ktx`      | 2.8.5   |                                                             |
@@ -93,12 +93,12 @@ own `HttpClient` out of these without adding a single dependency.
 
 | Library                                  | Version |
 |------------------------------------------|---------|
-| `io.ktor:ktor-client-core`               | 3.5.2   |
-| `io.ktor:ktor-client-android`            | 3.5.2   |
-| `io.ktor:ktor-client-okhttp`             | 3.5.2 (from SDK 0.6.1) |
-| `io.ktor:ktor-client-content-negotiation`| 3.5.2   |
-| `io.ktor:ktor-client-logging`            | 3.5.2   |
-| `io.ktor:ktor-serialization-kotlinx-json`| 3.5.2   |
+| `io.ktor:ktor-client-core`               | 3.6.2   |
+| `io.ktor:ktor-client-android`            | 3.6.2   |
+| `io.ktor:ktor-client-okhttp`             | 3.6.2 (from SDK 0.6.1) |
+| `io.ktor:ktor-client-content-negotiation`| 3.6.2   |
+| `io.ktor:ktor-client-logging`            | 3.6.2   |
+| `io.ktor:ktor-serialization-kotlinx-json`| 3.6.2   |
 
 ### Which engine: WebSockets and SSE
 
@@ -113,25 +113,25 @@ engine. The engine and the `WebSockets` plugin (part of `ktor-client-core`) both
 SDK, so no dependency line is needed.
 
 Do not use the `CIO` engine: it is in the host only as a stale transitive (3.1.3, against Ktor
-core 3.5.x) and is not part of the contract. See the **Live Earthquakes (WebSockets)** sample in the
+core 3.6.x) and is not part of the contract. See the **Live Earthquakes (WebSockets)** sample in the
 [samples guidebook](../guides/samples-catalog.md#section-10-data-management).
 
 ## Images and media
 
 | Library                        | Version |
 |--------------------------------|---------|
-| `io.coil-kt.coil3:coil-compose`| 3.6.2   |
-| `io.coil-kt.coil3:coil-core`   | 3.6.2   |
-| `io.coil-kt.coil3:coil-video`  | 3.6.2   |
+| `io.coil-kt.coil3:coil-compose`| 3.6.3   |
+| `io.coil-kt.coil3:coil-core`   | 3.6.3   |
+| `io.coil-kt.coil3:coil-video`  | 3.6.3   |
 
 ## Map, model, and military symbology
 
 | Library                                       | Version  |
 |-----------------------------------------------|----------|
-| `earth.worldwind:worldwind`                   | 2.0.10   |
-| `vision.combat:c4model`                       | 1.16.1   |
-| `vision.combat:c4unit`                        | 1.16.1   |
-| `vision.combat:c4view-symbol`                 | 1.16.1   |
+| `earth.worldwind:worldwind`                   | 2.2.0    |
+| `vision.combat:c4model`                       | 1.18.0   |
+| `vision.combat:c4unit`                        | 1.18.0   |
+| `vision.combat:c4view-symbol`                 | 1.18.0   |
 | `io.github.missioncommand:mil-sym-android`    | 2.11.1   |
 
 `io.matthewnelson.kmp-file:file` 0.6.1 is also on the api graph, but **none of its 104 classes are in
@@ -163,14 +163,14 @@ in the next SDK release without that counting as a breaking change.
 |---|---|---|---|---|
 | `androidx.activity:activity` | 1.13.0 | | `androidx.appcompat:appcompat-resources` | 1.8.0 |
 | `androidx.annotation:annotation` | 1.10.0 | | `androidx.arch.core:core-runtime` | 2.2.0 |
-| `androidx.collection:collection` | 1.5.0 | | `androidx.core:core-ktx` | 1.18.0 |
-| `androidx.fragment:fragment` | 1.5.4 | | `androidx.lifecycle:lifecycle-livedata` | 2.11.0 |
+| `androidx.collection:collection` | 1.6.0 | | `androidx.core:core-ktx` | 1.18.0 |
+| `androidx.fragment:fragment` | 1.5.4 | | `androidx.lifecycle:lifecycle-livedata` | 2.11.1 |
 | `androidx.loader:loader` | 1.0.0 | | `androidx.room:room-common` | 2.8.5 |
 | `androidx.sqlite:sqlite` | 2.6.2 | | `androidx.savedstate:savedstate` | 1.5.0 |
 | `androidx.vectordrawable:vectordrawable` | 1.1.0 | | `androidx.viewpager:viewpager` | 1.0.0 |
-| `org.jetbrains.kotlinx:kotlinx-io-core` | 0.9.1 | | `org.jetbrains.kotlinx:kotlinx-serialization-core` | 1.11.0 |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-android` | 1.11.0 | | `org.slf4j:slf4j-api` | 2.0.18 |
-| `dev.icerock.moko:resources` | 0.26.4 | | | |
+| `org.jetbrains.kotlinx:kotlinx-io-core` | 0.9.3 | | `org.jetbrains.kotlinx:kotlinx-serialization-core` | 1.13.0 |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-android` | 1.11.0 | | `org.slf4j:slf4j-api` | 2.0.20 |
+| `dev.icerock.moko:resources` | 0.27.1 | | | |
 
 ### Not resolvable — do not use
 
@@ -179,7 +179,7 @@ fails at runtime in release:
 
 | Library | Version | Why |
 |---|---|---|
-| `com.squareup.okio:okio` | 3.18.1 | renamed |
+| `com.squareup.okio:okio` | 3.18.2 | renamed |
 | `com.caverock:androidsvg-aar` | 1.4 | renamed |
 | `app.softwork:kotlinx-uuid-core` | 0.1.7 | renamed |
 | `io.matthewnelson.kmp-file:file` | 0.6.1 | absent from the host APK |
@@ -205,7 +205,7 @@ consumer ProGuard rules keep their names so a plugin can reach them parent-first
 
 | Library                        | Version | Status |
 |--------------------------------|---------|--------|
-| `org.slf4j:slf4j-api`          | 2.0.18  | usable; already on your compile classpath via Ktor, so no dependency line needed |
+| `org.slf4j:slf4j-api`          | 2.0.20  | usable; already on your compile classpath via Ktor, so no dependency line needed |
 | `com.squareup.okhttp3:okhttp`  | 5.5.0   | **compatibility only — do not use in new plugins** |
 
 **OkHttp is not a supported choice for new work.** Its name is kept because an existing external

@@ -1,13 +1,13 @@
 [versions]
 # Pins the c4ds build-conventions plugin, which brings the SDK and the host's Kotlin/Compose
 # versions with it. Keep `agp` on the version the host app is built with.
-combat-ds-sdk = "0.6.5"
-agp = "9.5.1"
+combat-ds-sdk = "0.6.6"
+agp = "9.5.3"
 # Only used by the serialization compiler plugin below; keep it on the Kotlin the conventions
 # plugin brings, so the two cannot drift.
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 androidx-room = "2.8.5"
-google-ksp-plugin = "2.3.12"
+google-ksp-plugin = "2.3.15"
 
 [libraries]
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "androidx-room" }
