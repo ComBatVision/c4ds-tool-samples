@@ -13,7 +13,7 @@ for why bundling a host-provided library breaks R8 builds, and
 [Review rules — Gradle dependency configuration](../review-rules.md#gradle-dependency-configuration)
 for what a reviewer checks.
 
-> **Versions below are the ones `c4ds-sdk 0.6.6` resolves** (the version this repo pins in
+> **Versions below are the ones `c4ds-sdk 0.6.7` resolves** (the version this repo pins in
 > [`gradle/libs.versions.toml`](../../gradle/libs.versions.toml)). They move with the SDK — regenerate
 > the list for your own SDK version with the command in [Checking it yourself](#checking-it-yourself)
 > rather than copying these numbers into your build.
@@ -128,10 +128,10 @@ core 3.6.x) and is not part of the contract. See the **Live Earthquakes (WebSock
 
 | Library                                       | Version  |
 |-----------------------------------------------|----------|
-| `earth.worldwind:worldwind`                   | 2.2.0    |
-| `vision.combat:c4model`                       | 1.18.0   |
-| `vision.combat:c4unit`                        | 1.18.0   |
-| `vision.combat:c4view-symbol`                 | 1.18.0   |
+| `earth.worldwind:worldwind`                   | 2.2.1    |
+| `vision.combat:c4model`                       | 1.18.5   |
+| `vision.combat:c4unit`                        | 1.18.5   |
+| `vision.combat:c4view-symbol`                 | 1.18.5   |
 | `io.github.missioncommand:mil-sym-android`    | 2.11.1   |
 
 `io.matthewnelson.kmp-file:file` 0.6.1 is also on the api graph, but **none of its 104 classes are in

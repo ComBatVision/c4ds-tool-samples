@@ -112,7 +112,7 @@ changes, and the generated one cannot.
 
 ```toml
 [versions]
-combat-ds-sdk = "0.6.6"
+combat-ds-sdk = "0.6.7"
 agp = "9.5.3"          # the version the host app is built with
 
 [plugins]
