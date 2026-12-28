@@ -13,7 +13,7 @@ for why bundling a host-provided library breaks R8 builds, and
 [Review rules — Gradle dependency configuration](../review-rules.md#gradle-dependency-configuration)
 for what a reviewer checks.
 
-> **Versions below are the ones `c4ds-sdk 0.6.6` resolves** (the version this repo pins in
+> **Versions below are the ones `c4ds-sdk 0.6.8` resolves** (the version this repo pins in
 > [`gradle/libs.versions.toml`](../../gradle/libs.versions.toml)). They move with the SDK — regenerate
 > the list for your own SDK version with the command in [Checking it yourself](#checking-it-yourself)
 > rather than copying these numbers into your build.
@@ -93,12 +93,12 @@ own `HttpClient` out of these without adding a single dependency.
 
 | Library                                  | Version |
 |------------------------------------------|---------|
-| `io.ktor:ktor-client-core`               | 3.6.2   |
-| `io.ktor:ktor-client-android`            | 3.6.2   |
-| `io.ktor:ktor-client-okhttp`             | 3.6.2 (from SDK 0.6.1) |
-| `io.ktor:ktor-client-content-negotiation`| 3.6.2   |
-| `io.ktor:ktor-client-logging`            | 3.6.2   |
-| `io.ktor:ktor-serialization-kotlinx-json`| 3.6.2   |
+| `io.ktor:ktor-client-core`               | 3.6.3   |
+| `io.ktor:ktor-client-android`            | 3.6.3   |
+| `io.ktor:ktor-client-okhttp`             | 3.6.3 (from SDK 0.6.1) |
+| `io.ktor:ktor-client-content-negotiation`| 3.6.3   |
+| `io.ktor:ktor-client-logging`            | 3.6.3   |
+| `io.ktor:ktor-serialization-kotlinx-json`| 3.6.3   |
 
 ### Which engine: WebSockets and SSE
 
@@ -128,10 +128,10 @@ core 3.6.x) and is not part of the contract. See the **Live Earthquakes (WebSock
 
 | Library                                       | Version  |
 |-----------------------------------------------|----------|
-| `earth.worldwind:worldwind`                   | 2.2.0    |
-| `vision.combat:c4model`                       | 1.18.0   |
-| `vision.combat:c4unit`                        | 1.18.0   |
-| `vision.combat:c4view-symbol`                 | 1.18.0   |
+| `earth.worldwind:worldwind`                   | 2.2.2    |
+| `vision.combat:c4model`                       | 1.18.7   |
+| `vision.combat:c4unit`                        | 1.18.7   |
+| `vision.combat:c4view-symbol`                 | 1.18.7   |
 | `io.github.missioncommand:mil-sym-android`    | 2.11.1   |
 
 `io.matthewnelson.kmp-file:file` 0.6.1 is also on the api graph, but **none of its 104 classes are in
@@ -206,7 +206,7 @@ consumer ProGuard rules keep their names so a plugin can reach them parent-first
 | Library                        | Version | Status |
 |--------------------------------|---------|--------|
 | `org.slf4j:slf4j-api`          | 2.0.20  | usable; already on your compile classpath via Ktor, so no dependency line needed |
-| `com.squareup.okhttp3:okhttp`  | 5.5.0   | **compatibility only — do not use in new plugins** |
+| `com.squareup.okhttp3:okhttp`  | 5.5.1   | **compatibility only — do not use in new plugins** |
 
 **OkHttp is not a supported choice for new work.** Its name is kept because an existing external
 plugin already depends on it, not because plugins are meant to. **Ktor is the single network client
